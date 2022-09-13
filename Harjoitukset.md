@@ -15,7 +15,7 @@ Järjestelmään halutaan syöttää:
     tietokoneen tiedot -> mallitiedot ja keskeiset ominaisuudet (muisti, levytila jne.)
     lainaustapahtuman tiedot -> lainaus- ja palautuspäivä
 
-Tulostiedot:
+### Tulostiedot:
 
     Ryhmän lainaukset lukukausittain
     Lainassa olevat tietokoneet
