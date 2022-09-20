@@ -11,7 +11,7 @@ SELECT a.ryhman_nimi, a.vastuuopettaja, b.etunimi, b.sukunimi
 FROM ryhma a INNER JOIN opiskelija b ON a.ryhman_nimi = b.ryhman_nimi
 ```
 Tulosjoukko on seuraava:
-liitä tähän kuva
+![image](https://user-images.githubusercontent.com/101090056/191196193-a2c4c5b1-8862-4400-a57f-419d87a6ae00.png)
 
 
 Esimerkissä ryhmä-taulun nimi-kentässä ja opiskelija-taulun nimi-kentässä pitää olla sama arvo, jotta tiedot päätyvät tulosjoukkoon (result set).
@@ -25,4 +25,22 @@ FROM ryhma a, opiskelija b
 Tulosjoukko näyttää tältä:
 ![image](https://user-images.githubusercontent.com/101090056/191190505-faee7ea1-7782-4dc5-969f-42fed21e82f2.png)
 
+
+# Ulkoliitokset
+Joskus halutan toisesta taulusta kaikki rivit ja toisesta vain vastinerivit. Tällöin käytetään ulkoliitoksia. Niitä on kolme eri tyyppiä.
+
+## Vasen ulkoliitos
+Vasenta ulkoliitosta (left outer join) käytettäessä kyselyn vasemmasta taulusta halutaan kaikki rivit ja oikeanpuoleisesta vain vastin rivit.
+Seuraavassa esimerkissä vasen ulkoliitos:
+
+```sql
+SELECT a.ryhman_nimi, a.vastuuopettaja, b.etunimi, b.sukunimi
+FROM ryhma a LEFT OUTER JOIN opiskelija b ON a.ryhman_nimi = b.ryhman_nimi
+```
+
+Tulosjoukko näyttää seuraavalta:
+
+![image](https://user-images.githubusercontent.com/101090056/191193961-3b3ae798-6876-4366-99b7-48037e18799f.png)
+
+Noora Niemisellä on ryhmä, mutta siinä ei vielä ole opiskelijoita (etunimi ja sukunimi ovat NULL-arvoja).
 
