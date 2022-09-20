@@ -30,7 +30,7 @@ Tulosjoukko näyttää tältä:
 ![image](https://user-images.githubusercontent.com/101090056/191190505-faee7ea1-7782-4dc5-969f-42fed21e82f2.png)
 
 
-# Ulkoliitokset
+## Ulkoliitokset
 Joskus halutan toisesta taulusta kaikki rivit ja toisesta vain vastinerivit. Tällöin käytetään ulkoliitoksia. Niitä on kolme eri tyyppiä.
 
 ### Vasen ulkoliitos
@@ -70,3 +70,16 @@ Tulosjoukko näyttää seuraavalta:
 
 ![image](https://user-images.githubusercontent.com/101090056/191204041-aadd44ae-858f-4ca8-b3c4-6472d3889171.png)
 
+## Luonnollinen liitos
+Jotkut tietokannan hallintajärjestelmät tukevat luonnollista liitosta (natural join). Siinä taulut liitetään toisiinsa saman nimisten kenttien perusteella eikä `ON -määrettä käytetä lainkaan. Luonnollinen liitos vastaa sisäliitosta.
+
+```sql
+SELECT a.ryhman_nimi, a.vastuuopettaja, b.etunimi, b.sukunimi
+FROM ryhma a NATURAL JOIN opiskelija b
+```
+
+Tulosjoukko näyttää seuraavalta:
+
+![image](https://user-images.githubusercontent.com/101090056/191206719-4e94fd78-cda7-4d2d-8830-70c92367bcaf.png)
+
+:warning: Luonnollinen liitos on poistettu monista tietokannanhallintajärjestelmistä, koska se käyttää taulujen kaikkia samannimisiä kenttiä ja tulosjoukko saattaa olla virheellinen. Vältä käyttöä ja korvaa se sisäliitoksella, jos joudut muokkaamaan toisen tekemää SQL-koodia! :warning:
