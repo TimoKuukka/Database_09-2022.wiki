@@ -18,3 +18,31 @@ SELECT a.nimi FROM elakkeella a
 ```
 ## Leikkaus
 Leikkauksella (intersection) selvitetään kahden joukon yhteiset alkiot eli tietueet, jotka löytyvät molemmista kyselyiden tulosjoukosta.
+
+```sql
+-- Eläkeelle kuluvana vuonna jääneet
+-- Valitaan työntekijät
+SELECT a.nimi FROM toissa a
+
+-- Muodostetaan leikkaus 
+INTERSECT 
+
+-- Valitaan eläkeläiset
+SELECT a.nimi FROM elakkeella a
+```
+
+## Erotus
+Erotus (exeption) poistaa tulosjoukosta toisen tulosjoukon alkiot, esimerkiksi:
+
+```sql
+-- Työntekijät, jotka eivät ole jääneet vielä eläkkeelle
+-- Valitaan työntekijät
+SELECT a.nimi FROM toissa a
+
+-- Muodostetaan erotus
+EXCEPT
+
+-- Valitaan eläkeläiset
+SELECT a.nimi FROM elakkeella a
+```
+
