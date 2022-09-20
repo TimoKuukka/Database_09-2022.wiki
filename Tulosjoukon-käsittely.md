@@ -12,6 +12,8 @@ WHERE b.ryhman_nimi IN
 	WHERE a.vastuuopettaja = 'Mikko Viljanen')
 ```
 
+IN-lauseessa on kysely, jolla haetaan Mikko Viljasen ohjaamat ryhmät. Nämä ovat ehtona opiskelijatietojen pääkyselyssä.
+
 ## Unioni
 Unionissa yhdistetään kaksi tai useampia tulosjoukkoja. Jos jokin alkio (tietue) esiintyy useammassa tulosjoukossa, se on yhdistelmässä kuitenkin vain kerran. Seuraavassa esimerkissä yhdistetään kaksi taulu unionin avulla:
 
