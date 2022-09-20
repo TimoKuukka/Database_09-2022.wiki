@@ -46,3 +46,4 @@ EXCEPT
 SELECT a.nimi FROM elakkeella a
 ```
 
+Joukko-opilliset operaatiot yksinkertaistavat tulosjoukkojen käsittelyä. Kaikki SQL-tietokannat eivät tue joukko-oppia. Esimerkkejä ongelman
