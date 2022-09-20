@@ -10,8 +10,11 @@ Sisäliitoksessa tulosjoukkoon tulee tauluista vain rivit (tietueet), joissa vas
 SELECT a.ryhman_nimi, a.vastuuopettaja, b.etunimi, b.sukunimi
 FROM ryhma a INNER JOIN opiskelija b ON a.ryhman_nimi = b.ryhman_nimi
 ```
+
 Tulosjoukko on seuraava:
+
 ![image](https://user-images.githubusercontent.com/101090056/191196193-a2c4c5b1-8862-4400-a57f-419d87a6ae00.png)
+
 
 
 Esimerkissä ryhmä-taulun nimi-kentässä ja opiskelija-taulun nimi-kentässä pitää olla sama arvo, jotta tiedot päätyvät tulosjoukkoon (result set).
@@ -23,6 +26,7 @@ FROM ryhma a, opiskelija b
 ```
 
 Tulosjoukko näyttää tältä:
+
 ![image](https://user-images.githubusercontent.com/101090056/191190505-faee7ea1-7782-4dc5-969f-42fed21e82f2.png)
 
 
@@ -53,3 +57,16 @@ SELECT a.ryhman_nimi, a.vastuuopettaja, b.etunimi, b.sukunimi
 FROM ryhma a RIGHT OUTER JOIN opiskelija b ON a.ryhman_nimi = b.ryhman_nimi
 ```
 Tulosjoukosta puuttuu nyt Noora Nieminen, koska hänen ryhmässä ei ole millään opiskelijalla.
+
+### Täydellinen ulkoliitos
+Jos halutaan molemmista tauluista kaikki rivit, käytetään täydellistä ulkoliitosta (full outer join):
+
+```sql
+SELECT a.ryhman_nimi, a.vastuuopettaja, b.etunimi, b.sukunimi
+FROM ryhma a FULL OUTER JOIN opiskelija b ON a.ryhman_nimi = b.ryhman_nimi
+```
+
+Tulosjoukko näyttää seuraavalta:
+
+![image](https://user-images.githubusercontent.com/101090056/191204041-aadd44ae-858f-4ca8-b3c4-6472d3889171.png)
+
