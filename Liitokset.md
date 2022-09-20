@@ -29,7 +29,7 @@ Tulosjoukko näyttää tältä:
 # Ulkoliitokset
 Joskus halutan toisesta taulusta kaikki rivit ja toisesta vain vastinerivit. Tällöin käytetään ulkoliitoksia. Niitä on kolme eri tyyppiä.
 
-## Vasen ulkoliitos
+### Vasen ulkoliitos
 Vasenta ulkoliitosta (left outer join) käytettäessä kyselyn vasemmasta taulusta halutaan kaikki rivit ja oikeanpuoleisesta vain vastin rivit.
 Seuraavassa esimerkissä vasen ulkoliitos:
 
@@ -44,3 +44,12 @@ Tulosjoukko näyttää seuraavalta:
 
 Noora Niemisellä on ryhmä, mutta siinä ei vielä ole opiskelijoita (etunimi ja sukunimi ovat NULL-arvoja).
 
+
+### Oikea ulkoliitos
+Oikealla ulkoliitoksella saadaan esimerkin opiskelija-taulun kaikki rivit ja vastin rivit ryhmä-taulusta. Opiskelijaa, jolla ei ole ryhmää ei voi syöttää, koska ryhmän nimi on pakollinen (not null).  
+
+```sql
+SELECT a.ryhman_nimi, a.vastuuopettaja, b.etunimi, b.sukunimi
+FROM ryhma a RIGHT OUTER JOIN opiskelija b ON a.ryhman_nimi = b.ryhman_nimi
+```
+Tulosjoukosta puuttuu nyt Noora Nieminen, koska hänen ryhmässä ei ole millään opiskelijalla.
