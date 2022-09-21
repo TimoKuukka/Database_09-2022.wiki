@@ -64,6 +64,9 @@ Tai kotikoneelta [tästä linkistä.](http://ict-opinnot.raseko.fi/_layouts/15/s
 ## Koostefunktiot
 Silloin, kun halutaan laatia yhteenvetoja, kuten laskea rivimääriä, yhteissummia tai tilastollisia tunnuslukuja, käytetään koostefunktiota (aggregate function). Seuraavassa esimerkissä lasketaan lainassa olevien tietokoneiden määrä:
 
+![image](https://user-images.githubusercontent.com/101090056/191434805-db6210fa-6664-4839-a8d1-b2058445ab31.png)
+
+
 ```sql
 SELECT COUNT (sarjanumero) AS kpl
 FROM lainaus a
@@ -80,3 +83,4 @@ Jos haluttaisiin laskea luokittain kuinka paljon koneita on lainassa, SQL-koodi 
 ```sql
 
 ```
+
