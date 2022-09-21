@@ -60,3 +60,22 @@ SELECT a.nimi FROM elakkeella a
 
 Joukko-opilliset operaatiot yksinkertaistavat tulosjoukkojen käsittelyä. Kaikki SQL-tietokannat eivät tue joukko-oppia. Esimerkkejä ongelman kiertämisestä löytyy koulun koneelta [ICT-opinnot sivustolta](http://ict-opinnot.starasoft.intra/_layouts/15/start.aspx#/Arkisto/Forms/AllItems.aspx?RootFolder=%2FArkisto%2FTietokantojen%20perusteet&FolderCTID=0x01200052CBE0D9A848BB4797642D3AAFB5243F&View=%7B382500F7%2DF2CF%2D4098%2DB5FF%2D662CDDE4D886%7D)
 Tai kotikoneelta [tästä linkistä.](http://ict-opinnot.raseko.fi/_layouts/15/start.aspx#/Arkisto/Forms/AllItems.aspx?RootFolder=%2FArkisto%2FTietokantojen%20perusteet&FolderCTID=0x01200052CBE0D9A848BB4797642D3AAFB5243F&View=%7B382500F7%2DF2CF%2D4098%2DB5FF%2D662CDDE4D886%7D)
+
+## Koostefunktiot
+Silloin, kun halutaan laatia yhteenvetoja, kuten laskea rivimääriä, yhteissummia tai tilastollisia tunnuslukuja, käytetään koostefunktiota (aggregate function). Seuraavassa esimerkissä lasketaan lainassa olevien tietokoneiden määrä:
+
+``sql
+SELECT COUNT (sarjanumero) AS kpl
+FROM lainaus a
+WHERE a.palautuspaiva ISNULL
+```
+
+Saadaan tulokseksi lainassa olevien koneiden määrä:
+
+![image](https://user-images.githubusercontent.com/101090056/191433723-bbf8ffe1-aca3-4635-b2a1-139f9f7604e5.png)
+
+Jos haluttaisiin laskea luokittain kuinka paljon koneita on lainassa, SQL-koodi näyttäisi seuravaalta:
+
+```sql
+
+```
