@@ -81,6 +81,20 @@ Saadaan tulokseksi lainassa olevien koneiden määrä:
 Jos haluttaisiin laskea luokittain kuinka paljon koneita on lainassa, SQL-koodi näyttäisi seuravaalta:
 
 ```sql
+-- lasketaan ryhmittäin (luokittain) lainassa olevien koneiden määrä
+SELECT a.ryhman_nimi, COUNT(b.sarjanumero) AS kpl
 
+-- Määritellään taulujen välinen liitos
+FROM opiskelija a INNER JOIN lainaus b ON a.opiskelijanumero = b.opiskelijanumero
+
+-- Määritellään ehdoksi, ettei konetta ole palautettu
+WHERE b.palautuspaiva ISNULL
+
+-- Ryhmitellään kappalemäärät luokittain
+GROUP BY a.ryhman_nimi
 ```
+
+Tulos:
+
+![image](https://user-images.githubusercontent.com/101090056/191437472-3a2d2be8-372f-4633-adfb-40377fee9682.png)
 
