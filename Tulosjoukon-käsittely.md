@@ -94,7 +94,7 @@ WHERE b.palautuspaiva ISNULL
 GROUP BY a.ryhman_nimi
 ```
 
-Tulos:
+Tulosjoukko näyttää seuraavalta:
 
 ![image](https://user-images.githubusercontent.com/101090056/191437472-3a2d2be8-372f-4633-adfb-40377fee9682.png)
 
